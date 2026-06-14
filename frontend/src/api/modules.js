@@ -14,6 +14,10 @@ export const coachApi = {
   list: () => api.get('/coaches'),
   create: (payload) => api.post('/coaches', payload),
   setActive: (id, active) => api.patch(`/coaches/${id}/active?active=${active}`, {}),
+  listVacations: (coachId) =>
+    api.get(`/coaches/vacations${coachId ? `?coach_id=${coachId}` : ''}`),
+  createVacation: (payload) => api.post('/coaches/vacations', payload),
+  cancelVacation: (id, reason) => api.post(`/coaches/vacations/${id}/cancel`, { reason }),
 }
 
 export const appointmentApi = {

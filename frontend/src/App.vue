@@ -15,6 +15,7 @@
     <CoachesView
       v-else-if="activeView === 'coaches'"
       :coaches="coaches"
+      :refresh-token="refreshToken"
       @changed="refreshAll"
     />
     <StudentsView

@@ -37,6 +37,22 @@ class Appointment(BaseModel):
     cancel_reason: str | None = None
 
 
+class VacationStatus(str, Enum):
+    active = "active"
+    cancelled = "cancelled"
+
+
+class Vacation(BaseModel):
+    id: int
+    coach_id: int
+    start_time: datetime
+    end_time: datetime
+    reason: str | None = None
+    status: VacationStatus = VacationStatus.active
+    created_at: datetime
+    cancelled_at: datetime | None = None
+
+
 class CancelRule(BaseModel):
     min_hours_before_start: int = 2
     max_active_bookings_per_student: int = 3

@@ -1,14 +1,15 @@
 from datetime import datetime, timedelta
 
-from app.models import Appointment, AppointmentStatus, CancelRule, Coach, Student
+from app.models import Appointment, AppointmentStatus, CancelRule, Coach, Student, Vacation
 
 
 students: dict[int, Student] = {}
 coaches: dict[int, Coach] = {}
 appointments: dict[int, Appointment] = {}
+vacations: dict[int, Vacation] = {}
 cancel_rule = CancelRule()
 
-_ids = {"student": 0, "coach": 0, "appointment": 0}
+_ids = {"student": 0, "coach": 0, "appointment": 0, "vacation": 0}
 
 
 def next_id(kind: str) -> int:
@@ -17,7 +18,7 @@ def next_id(kind: str) -> int:
 
 
 def seed_data() -> None:
-    if students or coaches or appointments:
+    if students or coaches or appointments or vacations:
         return
 
     s1 = Student(id=next_id("student"), name="张小雨", phone="13800000001", remaining_hours=18)

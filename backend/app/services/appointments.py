@@ -4,6 +4,7 @@ from fastapi import HTTPException, status
 
 from app.models import Appointment, AppointmentStatus
 from app.schemas import AppointmentCreate, AppointmentRead
+from app.services.vacations import is_coach_on_vacation
 from app.store import appointments, cancel_rule, coaches, next_id, students
 
 
@@ -60,6 +61,9 @@ def create_appointment(payload: AppointmentCreate) -> AppointmentRead:
     )
     if has_conflict:
         raise HTTPException(status.HTTP_409_CONFLICT, "Coach already has a booking in this time slot")
+
+    if is_coach_on_vacation(payload.coach_id, start_time, end_time):
+        raise HTTPException(status.HTTP_409_CONFLICT, "Coach is on vacation during this time slot")
 
     duration_hours = (end_time - start_time).total_seconds() / 3600
     if students[payload.student_id].remaining_hours < duration_hours:
